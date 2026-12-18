@@ -60,10 +60,6 @@ label{display:block;margin-bottom:12px;font-weight:600}
 input{display:block;width:100%;max-width:360px;margin-top:4px;font:400 17px 'Golos Text',sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ln);border-radius:12px;padding:11px 13px}
 input:focus{border-color:var(--o);outline:0}
 .hist p{margin:6px 0;padding:10px 14px;background:var(--bg);border-radius:12px;font-size:15px;animation:in .4s both}
-/* team */
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
-.tm{text-align:center;padding:18px 10px}.av{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font:700 17px Unbounded,sans-serif;background:linear-gradient(135deg,var(--g),var(--g2))}
-.tm b{display:block;font-size:15px;line-height:1.3}.tm span{font-size:13px;color:var(--o);font-weight:600}
 footer{text-align:center;color:var(--mu);padding:30px 20px 40px;font-size:14px}
 /* motion */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
@@ -88,6 +84,22 @@ footer{text-align:center;color:var(--mu);padding:30px 20px 40px;font-size:14px}
 .lock span{font-weight:600}.lock .btn{padding:10px 20px}
 .code{font:700 22px Unbounded,sans-serif;color:var(--o);margin:10px 0}
 button.chip.out{margin-top:16px}
+select{display:block;width:100%;max-width:360px;margin-top:4px;font:400 17px 'Golos Text',sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ln);border-radius:12px;padding:11px 13px}select:focus{border-color:var(--o);outline:0}
+.cr{margin:12px auto 0;max-width:640px;font-size:11px;line-height:1.5;opacity:.55}
+.menu{grid-template-columns:1fr}
+.dc{background:var(--bg);border:2px solid transparent;border-radius:18px;padding:12px 14px;transition:border-color .2s,background .2s}
+.dc.sel{border-color:var(--o);background:#f28c281f}
+.dh{display:flex;gap:10px;align-items:center}.dh>i{font-style:normal;font-size:30px}
+.dt{flex:1;min-width:0}.dt b{display:block;font-size:15px;line-height:1.25}
+.kb{font-size:12px;color:var(--mu)}.pr{font-weight:600;white-space:nowrap}
+.st{display:flex;align-items:center;gap:6px}
+.st button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);background:var(--card);color:var(--ink);font:600 18px 'Golos Text',sans-serif;cursor:pointer;padding:0}
+.st button:disabled{opacity:.3;cursor:default}.st span{min-width:18px;text-align:center;font-weight:600}
+.tg{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.tg em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:20px;background:var(--ln);color:var(--mu)}.tg em.w{background:var(--o);color:#12302a}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--g);font-weight:600}
+.ing{display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:400;font-size:14px}
+.ing input{width:18px;height:18px;margin:0;max-width:none;accent-color:var(--o)}.ing span{flex:1}.ing small{color:var(--mu)}
+.sub{font-size:12px;color:#55695f;margin-bottom:4px}#kb{font-size:14px;margin-top:8px}
 [hidden]{display:none!important}</style></head><body>
 <div class="bar"><div class="w"><a class="lg" href="#home">Свободная касса</a><a class="tab" data-v="home" href="#home">Главная</a><a class="tab" data-v="order" href="#order">Заказ</a><a class="tab" data-v="cabinet" id="tabc" href="#cabinet">Кабинет</a></div></div>
 
@@ -99,14 +111,13 @@ button.chip.out{margin-top:16px}
 <section><div class="w"><h2 class="rv">Как это работает</h2><p class="lead rv">Четыре шага вместо очереди в столовой.</p>
 <div class="steps"><div class="card rv"><span class="ic">🍽️</span><h3>Выбери блюда</h3><p>Составь обед из меню.</p></div><div class="card rv" style="transition-delay:.1s"><span class="ic">⏰</span><h3>Выбери перемену</h3><p>Заранее реши, когда будешь есть.</p></div><div class="card rv" style="transition-delay:.2s"><span class="ic">🪑</span><h3>Выбери стол</h3><p>Блюда принесут на твой номер.</p></div><div class="card rv" style="transition-delay:.3s"><span class="ic">😋</span><h3>Приятного аппетита</h3><p>Садись и ешь, касса свободна.</p></div></div></div></section>
 <section style="padding-top:0"><div class="w"><h2 class="rv">Что получают все</h2><div class="steps"><div class="card rv"><span class="ic">🎒</span><h3>Ученики</h3><p>Меньше очередей и больше времени на перемене.</p></div><div class="card rv" style="transition-delay:.1s"><span class="ic">👪</span><h3>Родители</h3><p>Видят питание ребёнка и расходы.</p></div><div class="card rv" style="transition-delay:.2s"><span class="ic">👩‍🍳</span><h3>Столовая</h3><p>Готовит по заказам и выбрасывает меньше.</p></div></div></div></section>
-<section style="padding-top:0"><div class="w"><h2 class="rv">Команда проекта</h2><div class="team" id="team"></div></div></section>
 </div>
 
-<div class="view" id="v-order"><div class="w pg"><h2>Заказ</h2><p class="lead">Собери обед и посмотри, как растёт чек.</p>
+<div class="view" id="v-order"><div class="w pg"><h2>Заказ</h2><p class="lead">Собери обед из нескольких блюд, поменяй состав и посмотри КБЖУ и чек.</p>
 <div class="lock" id="lock"><span id="lt"></span><a class="btn" id="lb" href="#cabinet">Войти или зарегистрироваться</a></div>
-<div class="demo"><div class="grid"><div><div class="menu" id="menu"></div><div class="lb">Когда подать</div><div class="row" id="times"></div><div class="lb">Номер стола</div><div class="row" id="tables"></div></div>
-<div class="receipt" aria-live="polite"><strong>🧾 ТВОЙ ЧЕК</strong><div id="lines"></div><hr><div class="rl"><strong>Итого</strong><strong id="sum"></strong></div><button type="button" class="btn" id="pay">Заказать</button><p id="msg"></p></div></div>
-<p class="tn">Заказ уходит в столовую через Telegram. Меню и цены примерные.</p></div></div></div>
+<div class="demo"><div class="grid"><div><div class="lb">Исключить из меню</div><div class="row" id="flt"></div><div class="menu" id="menu"></div><p class="tn" id="lh"></p><div class="lb">Когда подать</div><div class="row" id="times"></div><div class="lb">Номер стола</div><div class="row" id="tables"></div></div>
+<div class="receipt" aria-live="polite"><strong>🧾 ТВОЙ ЧЕК</strong><div id="lines"></div><hr><div class="rl"><strong>Итого</strong><strong id="sum"></strong></div><div id="kb"></div><button type="button" class="btn" id="pay">Заказать</button><p id="msg"></p></div></div>
+<p class="tn">Заказ уходит в столовую через Telegram. Меню, цены и КБЖУ примерные: значения даны на одну порцию.</p></div></div></div>
 
 <div class="view" id="v-cabinet"><div class="w pg"><h2>Личный кабинет</h2><p class="lead">Ученик привязывается к школе и заказывает обеды, родитель следит за питанием, задаёт лимит трат и может заказать обед, если ребёнок не заказал сам.</p>
 <div class="demo">
@@ -114,21 +125,22 @@ button.chip.out{margin-top:16px}
 <form id="fin"><label>Имя <input id="ln" autocomplete="username"></label><label>Пароль <input id="lp" type="password" autocomplete="current-password"></label><button class="btn" type="submit">Войти</button></form>
 <form id="fre" hidden><div class="tabs"><button type="button" class="chip" id="rs" aria-pressed="true">🎒 Ученик</button><button type="button" class="chip" id="rpar" aria-pressed="false">👪 Родитель</button></div>
 <label>Имя <input id="rn" autocomplete="username"></label><label>Пароль (от 6 символов) <input id="rp2" type="password" autocomplete="new-password"></label>
-<div id="sf"><label>Школа (номер или название) <input id="rsch" autocomplete="off"></label><label>Класс <input id="rc" autocomplete="off"></label></div><button class="btn" type="submit">Зарегистрироваться</button></form>
+<label>Возраст <input id="ra" type="number" min="6" max="99" inputmode="numeric"></label><label>Пол <select id="rx"><option value="">Выберите</option><option value="m">Мужской</option><option value="f">Женский</option></select></label><div id="sf"><label>Школа (номер или название) <input id="rsch" autocomplete="off"></label><label>Класс <input id="rc" autocomplete="off"></label></div><button class="btn" type="submit">Зарегистрироваться</button></form>
 <p id="am" aria-live="polite"></p></div>
 <div id="prof" hidden>
-<div id="ps" hidden><h3 id="pst"></h3><p id="psi"></p><div class="code" id="psc"></div><p>Передайте этот код родителю, чтобы он привязал вас в своём кабинете.</p><p id="psl"></p><div class="hist" id="psh"></div></div>
+<div id="pf" hidden><p><b>Дополните профиль:</b> укажите возраст и пол.</p><label>Возраст <input id="fa" type="number" min="6" max="99" inputmode="numeric"></label><label>Пол <select id="fx"><option value="">Выберите</option><option value="m">Мужской</option><option value="f">Женский</option></select></label><button type="button" class="btn" id="fsv">Сохранить</button><p id="fm" aria-live="polite"></p></div>
+<div id="ps" hidden><h3 id="pst"></h3><p id="psi"></p><div class="code" id="psc"></div><p>Передайте этот код родителю, чтобы он привязал вас в своём кабинете.</p><p id="psl"></p><p id="psp"></p><div class="hist" id="psh"></div></div>
 <div id="pp" hidden><h3 id="ppt"></h3><div id="plink" hidden><label>Код ученика <input id="code" inputmode="numeric" autocomplete="off"></label><button type="button" class="btn" id="link">Привязать ребёнка</button><p id="pmsg" aria-live="polite"></p></div>
-<div id="pkid" hidden><p id="who"></p><label>Лимит на день, ₽ <input id="lim" type="number" min="0"></label><div class="hist" id="pph"></div></div></div>
+<div id="pkid" hidden><p id="who"></p><p id="wp"></p><label>Лимит на день, ₽ <input id="lim" type="number" min="0"></label><div class="hist" id="pph"></div></div></div>
 <button type="button" class="chip out" id="out">Выйти</button></div>
 <p class="tn">Аккаунты хранятся на сервере проекта, пароли в зашифрованном виде.</p></div></div></div>
-<footer>Свободная касса · проект по бизнес-проектированию</footer>
+<footer>Свободная касса · проект по бизнес-проектированию<div class="cr">Создатели проекта: Прокофьев Павел, Ильин Кирилл, Тиханов Глеб, Кабин Павел, Фёдоров Степан (выступающий), Штукин Кирилл</div></footer>
 <script>
 const API='https://svobodnaya-kassa-api.prokofevpavel35.workers.dev';
 document.documentElement.classList.add('js');
 const $=i=>document.getElementById(i);
-const D=[['🍲','Борщ',80],['🍽️','Котлета с пюре',140],['🍝','Макароны с сыром',110],['🥞','Сырники',95],['🥤','Компот',35],['🥐','Булочка',40],['🍜','Куриный суп',75],['🍛','Гречка с гуляшом',150],['🍚','Плов с курицей',145],['🐟','Рыбные котлеты с рисом',135],['🥞','Блины со сметаной',90],['🥗','Овощной салат',60],['🍮','Творожная запеканка',100],['🍕','Пицца',120],['🍵','Чай с лимоном',25],['🧃','Яблочный сок',45]],T=['1-я перемена','3-я перемена','5-я перемена'];
-const on=new Set();let t='',n=0,ME=null,TOK='';
+const T=['1-я перемена','3-я перемена','5-я перемена'];
+let D=[],LIM={tot:6,each:3,drinks:2},C=[],t='',n=0,ME=null,TOK='';const FL=new Set();
 try{TOK=localStorage.getItem('kassa_t')||''}catch(e){}
 const setTok=v=>{TOK=v;try{v?localStorage.setItem('kassa_t',v):localStorage.removeItem('kassa_t')}catch(e){}};
 async function call(p,body){try{const r=await fetch(API+p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{})},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));return r.ok?j:{error:j.error||'Ошибка',status:r.status}}catch(e){return{error:'Нет связи с сервером'}}}
@@ -139,29 +151,62 @@ const V=['home','order','cabinet'];
 function show(){let v=location.hash.slice(1);if(!V.includes(v))v='home';V.forEach(x=>{$('v-'+x).classList.toggle('on',x===v);document.querySelector('[data-v="'+x+'"]').classList.toggle('on',x===v)});window.scrollTo(0,0)}
 addEventListener('hashchange',show);
 /* заказ */
+const AL={m:'молоко',g:'глютен',e:'яйца',f:'рыба',t:'мясо'},AG={m:'молока',g:'глютена',e:'яиц',f:'рыбы',t:'мяса'},NA=Object.keys(AL);
+const inc=(m,c)=>m[4].filter((g,j)=>g[5]=='r'||(g[5]=='o'?!c.rm.has(j):c.ad.has(j)));
+const calc=(m,c)=>{const l=inc(m,c),s=k=>l.reduce((a,g)=>a+g[k],0);return{k:s(1),b:s(2),j:s(3),u:s(4),p:m[2]+l.reduce((a,g)=>a+(g[5]=='x'?g[6]:0),0)}};
+const al=(m,c)=>new Set(inc(m,c).flatMap(g=>[...(g[7]||'')]));
+const r1=x=>Math.round(x*10)/10,tot=()=>C.reduce((a,c)=>a+c.q,0),drk=()=>C.reduce((a,c,i)=>a+(D[i][3]?c.q:0),0);
+const norm=e=>e&&e.age&&e.sex?(e.age<=10?[2100,1900]:e.age<=13?[2500,2300]:[2900,2400])[e.sex=='f'?1:0]:0;
 function chip(box,html,cls,fn){const b=document.createElement('button');b.type='button';b.className='chip '+cls;b.innerHTML=html;b.setAttribute('aria-pressed','false');b.onclick=()=>{fn(b);$('msg').textContent='';draw()};$(box).append(b)}
 const pick=(box,b)=>[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c===b));
-D.forEach((d,i)=>chip('menu',`<i>${d[0]}</i><b>${d[1]}</b><small>${d[2]} ₽</small>`,'dish',b=>{on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i))}));
+NA.forEach(a=>chip('flt','Без '+AG[a],'',b=>{FL.has(a)?FL.delete(a):FL.add(a);b.setAttribute('aria-pressed',FL.has(a));vis()}));
 T.forEach(x=>chip('times',x,'',b=>{t=x;pick('times',b)}));
 for(let i=1;i<=12;i++)chip('tables',i,'',b=>{n=i;pick('tables',b)});
+const chg=d=>{upd(d);$('msg').textContent='';draw()};
+function card(m,d){const c=C[d],e=document.createElement('div');e.className='dc';e.id='d'+d;
+ e.innerHTML=`<div class="dh"><i>${m[0]}</i><div class="dt"><b>${m[1]}</b><div class="kb"></div><div class="tg"></div></div><div class="pr"></div><div class="st"><button type="button" aria-label="Меньше">−</button><span>0</span><button type="button" aria-label="Больше">+</button></div></div><details><summary>Состав блюда</summary></details>`;
+ const dt=e.querySelector('details'),[bm,bp]=e.querySelectorAll('.st button');
+ m[4].forEach((g,j)=>{const l=document.createElement('label'),x=document.createElement('input'),s=document.createElement('span'),k=document.createElement('small');
+  l.className='ing';x.type='checkbox';x.checked=g[5]!='x';x.disabled=g[5]=='r';s.textContent=g[0];k.textContent=g[1]+' ккал'+(g[5]=='x'?' · +'+g[6]+' ₽':'');
+  x.onchange=()=>{const S=g[5]=='x'?c.ad:c.rm,add=g[5]=='x'?x.checked:!x.checked;add?S.add(j):S.delete(j);chg(d)};l.append(x,s,k);dt.append(l)});
+ bm.onclick=()=>{c.q--;chg(d)};bp.onclick=()=>{c.q++;chg(d)};$('menu').append(e);upd(d)}
+function upd(d){const m=D[d],c=C[d],k=calc(m,c),a=al(m,c),e=$('d'+d);e.classList.toggle('sel',c.q>0);
+ e.querySelector('.kb').textContent=`На порцию: ${k.k} ккал · Б ${r1(k.b)} · Ж ${r1(k.j)} · У ${r1(k.u)}`;e.querySelector('.pr').textContent=k.p+' ₽';
+ e.querySelector('.tg').replaceChildren(...NA.filter(x=>a.has(x)).map(x=>{const i=document.createElement('em');i.textContent=AL[x];if(FL.has(x))i.className='w';return i}))}
+function vis(){D.forEach((m,d)=>{const bad=[...FL].some(a=>m[4].some(g=>g[5]=='r'&&(g[7]||'').includes(a)));$('d'+d).hidden=bad;if(bad)C[d].q=0;upd(d)});draw()}
+function build(){C=D.map(()=>({q:0,rm:new Set,ad:new Set}));$('menu').replaceChildren();D.forEach(card);$('lh').textContent=`Не больше ${LIM.tot} порций за заказ, одинаковых блюд — до ${LIM.each}, напитков — до ${LIM.drinks}. Нажмите «Состав блюда», чтобы убрать ингредиенты или добавить за доплату.`;vis()}
+async function menu(){const r=await call('/api/menu');
+ if(r.error){$('menu').innerHTML='<p>Не удалось загрузить меню. <a href="#order" id="rt">Повторить</a></p>';$('rt').onclick=e=>{e.preventDefault();menu()};return}
+ D=r.m;LIM=r.lim;build()}
 let busy=false;
-function draw(){const g=gate(),ok=!!g.ok;let s=0,h='';on.forEach(i=>{s+=D[i][2];h+=`<div class="rl"><span>${D[i][0]} ${D[i][1]}</span><span>${D[i][2]} ₽</span></div>`});
-$('lines').innerHTML=(h||'<p>Выбери блюда из меню.</p>')+(t?`<p>Подать: ${t}</p>`:'')+(n?`<p>Стол № ${n}</p>`:'');$('sum').textContent=s+' ₽';
-$('lock').hidden=ok;$('lb').hidden=!!ME;$('lt').textContent=ok?'':'🔒 '+g.m;
-$('pay').textContent=ok?(ME.role==='p'?'Заказать для ребёнка':'Заказать'):'Заказ недоступен';$('pay').disabled=busy||!(on.size&&t&&n&&ok)}
+function draw(){const g=gate(),ok=!!g.ok,K={k:0,b:0,j:0,u:0};let s=0,h='',cnt=0;
+ C.forEach((c,d)=>{const q=c.q,m=D[d],st=$('d'+d).querySelectorAll('.st button');$('d'+d).querySelector('.st span').textContent=q;st[0].disabled=q<1;st[1].disabled=q>=LIM.each||tot()>=LIM.tot||(m[3]&&drk()>=LIM.drinks);
+  if(!q)return;const x=calc(m,c),nz=a=>[...a].map(j=>m[4][j][0].toLowerCase()).join(', '),ch=[c.rm.size&&'убрать: '+nz(c.rm),c.ad.size&&'добавить: '+nz(c.ad)].filter(Boolean).join(' · ');
+  cnt+=q;s+=x.p*q;['k','b','j','u'].forEach(f=>K[f]+=x[f]*q);h+=`<div class="rl"><span>${m[0]} ${m[1]} ×${q}</span><span>${x.p*q} ₽</span></div>`+(ch?`<div class="sub">${ch}</div>`:'')});
+ $('lines').innerHTML=(h||'<p>Выбери блюда из меню.</p>')+(t?`<p>Подать: ${t}</p>`:'')+(n?`<p>Стол № ${n}</p>`:'');$('sum').textContent=s+' ₽';
+ const E=ME&&(ME.role==='s'?ME:ME.kid),nm=norm(E),pc=nm?Math.round(K.k/nm*100):0;
+ $('kb').innerHTML=cnt?`<div>🔥 ${Math.round(K.k)} ккал · Б ${r1(K.b)} · Ж ${r1(K.j)} · У ${r1(K.u)}</div>`+(nm?`<div>≈ ${pc}% суточной нормы${pc>50?'. Это много для одного обеда':''}</div>`:''):'';
+ $('lock').hidden=ok;$('lb').hidden=!!ME;$('lt').textContent=ok?'':'🔒 '+g.m;
+ $('pay').textContent=ok?(ME.role==='p'?'Заказать для ребёнка':'Заказать'):'Заказ недоступен';$('pay').disabled=busy||!(cnt&&t&&n&&ok)}
 $('pay').onclick=async()=>{if(busy||!gate().ok)return;busy=true;draw();$('msg').textContent='Отправляем…';
-const r=await call('/api/order',{items:[...on],time:t,table:n});busy=false;
+const items=C.map((c,d)=>c.q?{d,q:c.q,rm:[...c.rm],ad:[...c.ad]}:0).filter(Boolean);
+const r=await call('/api/order',{items,time:t,table:n});busy=false;
 if(r.error){$('msg').textContent=r.error;if(r.status===401){setTok('');await load()}else draw();return}
-const m='✓ Заказ отправлен в столовую. Стол № '+n+', '+t+'.';on.clear();t='';n=0;['menu','times','tables'].forEach(b=>[...$(b).children].forEach(c=>c.setAttribute('aria-pressed','false')));
+const m='✓ Заказ отправлен в столовую. Стол № '+n+', '+t+'.';t='';n=0;['times','tables'].forEach(b=>[...$(b).children].forEach(c=>c.setAttribute('aria-pressed','false')));build();
 await load();$('msg').textContent=m};
 /* кабинет */
 const fill=(box,l)=>box.replaceChildren(...(l.length?l:['Заказов пока нет.']).map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
+const SX={m:'мужской',f:'женский'},PR={m:'Папа',f:'Мама'};
+const ag=k=>{const a=k%10,b=k%100;return k+(b>10&&b<20?' лет':a==1?' год':a>1&&a<5?' года':' лет')};
+const pars=k=>['m','f'].filter(x=>k.par&&k.par[x]).map(x=>PR[x]+': '+k.par[x]).join('; ')||'пока никто не привязан';
+const info=k=>(k.age?ag(k.age):'возраст не указан')+(k.sex?', пол: '+SX[k.sex]:'');
 function cab(){const u=ME;$('auth').hidden=!!u;$('prof').hidden=!u;$('tabc').textContent=u?'👤 '+u.name:'Кабинет';if(!u)return;
-$('ps').hidden=u.role!=='s';$('pp').hidden=u.role!=='p';
-if(u.role==='s'){$('pst').textContent='🎒 Ученик: '+u.name;$('psi').textContent=`${u.school}, ${u.cl} класс`;$('psc').textContent=u.code;
+$('pf').hidden=!!(u.age&&u.sex);$('ps').hidden=u.role!=='s';$('pp').hidden=u.role!=='p';
+if(u.role==='s'){$('pst').textContent='🎒 Ученик: '+u.name;$('psi').textContent=`${u.school}, ${u.cl} класс · ${info(u)}`;$('psc').textContent=u.code;$('psp').textContent='Родители: '+pars(u);
 $('psl').textContent=u.lim?`Дневной лимит от родителя: ${u.lim} ₽`:'Дневной лимит не задан.';fill($('psh'),u.h)}
-else{$('ppt').textContent='👪 Родитель: '+u.name;const k=u.kid;$('plink').hidden=!!k;$('pkid').hidden=!k;
-if(k){$('who').textContent=`${k.name}, ${k.school}, ${k.cl} класс. Потрачено всего: ${k.total} ₽`;$('lim').value=k.lim||'';fill($('pph'),k.h)}}}
+else{$('ppt').textContent=`${u.sex==='f'?'👩 Мама':u.sex==='m'?'👨 Папа':'👪 Родитель'}: ${u.name} · ${info(u)}`;const k=u.kid;$('plink').hidden=!!k;$('pkid').hidden=!k;
+if(k){$('who').textContent=`${k.name}, ${k.school}, ${k.cl} класс · ${info(k)}. Потрачено всего: ${k.total} ₽`;$('wp').textContent='Родители: '+pars(k);$('lim').value=k.lim||'';fill($('pph'),k.h)}}}
+$('fsv').onclick=async()=>{const r=await call('/api/profile',{age:$('fa').value,sex:$('fx').value});if(r.error){$('fm').textContent=r.error;return}$('fm').textContent='';await load()};
 $('link').onclick=async()=>{const r=await call('/api/link',{code:$('code').value.trim()});if(r.error){$('pmsg').textContent=r.error;return}$('code').value='';await load()};
 $('lim').onchange=async()=>{const r=await call('/api/limit',{lim:+$('lim').value||0});if(r.error)$('pmsg').textContent=r.error;await load()};
 $('out').onclick=()=>{setTok('');ME=null;cab();draw()};
@@ -172,10 +217,9 @@ const setRole=r=>{role=r;$('sf').hidden=r!=='s';$('rs').setAttribute('aria-press
 $('rs').onclick=()=>setRole('s');$('rpar').onclick=()=>setRole('p');
 async function auth(path,body,form){$('am').textContent='Подождите…';const r=await call(path,body);if(r.error){$('am').textContent=r.error;return}$('am').textContent='';setTok(r.token);$(form).reset();await load()}
 $('fin').onsubmit=e=>{e.preventDefault();auth('/api/login',{name:$('ln').value,password:$('lp').value},'fin')};
-$('fre').onsubmit=e=>{e.preventDefault();auth('/api/register',{role,name:$('rn').value,password:$('rp2').value,school:$('rsch').value,cl:$('rc').value},'fre')};
-/* команда и анимации */
-['Прокофьев Павел','Ильин Кирилл','Тиханов Глеб','Кабин Павел','Фёдоров Степан','Штукин Кирилл'].forEach(f=>{const d=document.createElement('div');d.className='card tm rv';const a=document.createElement('div');a.className='av';a.textContent=f.split(' ').map(w=>w[0]).join('');const b=document.createElement('b');b.textContent=f;d.append(a,b);if(f.startsWith('Фёдоров')){const s=document.createElement('span');s.textContent='выступающий';d.append(s)}$('team').append(d)});
-cab();draw();show();load();
+$('fre').onsubmit=e=>{e.preventDefault();auth('/api/register',{role,name:$('rn').value,password:$('rp2').value,school:$('rsch').value,cl:$('rc').value,age:$('ra').value,sex:$('rx').value},'fre')};
+/* анимации */
+cab();draw();show();load();menu();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script></body></html>
