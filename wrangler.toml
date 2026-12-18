@@ -1,10 +1,11 @@
 name = "svobodnaya-kassa-api"
 main = "worker.js"
 compatibility_date = "2024-11-01"
-
+workers_dev = true
 [[kv_namespaces]]
 binding = "KASSA"
 id = "56083ec8d9ad46abbd890cc033826a16"
 
-# [vars]
+[vars]
 # ORIGIN = "https://адрес-вашего-сайта"
+CHAT_ID = "-5029096388"
