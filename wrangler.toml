@@ -4,7 +4,7 @@ compatibility_date = "2024-11-01"
 
 [[kv_namespaces]]
 binding = "KASSA"
-id = "ВСТАВЬТЕ_ID_ХРАНИЛИЩА"
+id = "56083ec8d9ad46abbd890cc033826a16"
 
 # [vars]
 # ORIGIN = "https://адрес-вашего-сайта"
